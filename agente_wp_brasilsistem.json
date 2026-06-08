@@ -1,0 +1,578 @@
+{
+  "name": "agente_wp_brasilsistem",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "268099b7-2836-4636-aa89-b292dca491f7",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -128,
+        -16
+      ],
+      "id": "33693cd9-9e82-4f8e-a1a1-3ef8733602b8",
+      "name": "Webhook",
+      "webhookId": "268099b7-2836-4636-aa89-b292dca491f7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "494d8c08-bf6c-4cb2-8df1-1dd02d0e8d51",
+              "name": "conversation",
+              "value": "json conversation",
+              "type": "string"
+            },
+            {
+              "id": "74f0bafc-3f3a-4485-bec0-295f417e45ff",
+              "name": "instancia",
+              "value": "json instance",
+              "type": "string"
+            },
+            {
+              "id": "ee104299-292c-4a32-8ed0-eb035408a7b3",
+              "name": "remotes",
+              "value": "json remotefield",
+              "type": "string"
+            },
+            {
+              "id": "ccc4c14a-9e05-4780-a22e-a5b868f631b8",
+              "name": "id",
+              "value": "json senderPn",
+              "type": "string"
+            },
+            {
+              "id": "347809e1-6ad0-47d6-918a-024936747681",
+              "name": "fromMe ",
+              "value": "Json fromMe",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        -16
+      ],
+      "id": "8fc02c0e-e88a-49f8-9ac4-f6a4f86b4f8e",
+      "name": "organizar dados"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "a97ebe98-0a9c-49eb-8c70-1f29bb6682b3",
+              "leftValue": false,
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        288,
+        -16
+      ],
+      "id": "24f82d3b-f57f-49f0-96df-aaef8562a425",
+      "name": "If"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        464,
+        -112
+      ],
+      "id": "fa70a7c8-f6f4-458d-b35d-65f8ef62b378",
+      "name": "encerrar processo"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b64bf018-edce-4111-aa5f-e9368bb13cdb",
+              "name": "conversation",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "78698610-12ea-4fa8-80c3-b53f1d1360bd",
+              "name": "instancia",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "9a0f76fe-4eaf-46ab-8fbd-5e80f74e48f8",
+              "name": "Remotes",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "2f0e4d3a-9f73-4bc8-a292-ec46d3316dbd",
+              "name": "id",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        80
+      ],
+      "id": "fa2ea5d3-3c28-46f9-a681-e2408a841dd8",
+      "name": "Organizar dados 2"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "conversas (edit Field)",
+        "options": {
+          "systemMessage": "colocar o prompt da aba contexto, para não ficar muito ambiguo"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2192,
+        80
+      ],
+      "id": "3ab23020-1578-4ce1-9e1c-9e0271545164",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2112,
+        352
+      ],
+      "id": "3897bf22-673e-4fa4-bb6d-ce80dfaf45c7",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Z52LkmFiLBqBoQtJ",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "pegar o prompt, colocar no chatgpt e transformar em codigo Javascript"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        2416,
+        352
+      ],
+      "id": "347d9af4-5762-42e0-ab50-cebaa932bd0a",
+      "name": "Contexto"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.5,
+      "position": [
+        2256,
+        352
+      ],
+      "id": "ce0b5966-3433-47a0-b2c6-484b55300e38",
+      "name": "Redis Chat Memory"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2592,
+        64
+      ],
+      "id": "33aae3e8-9642-4612-9a70-cbdd75937c58",
+      "name": "aqui fica o Evolution API"
+    },
+    {
+      "parameters": {
+        "operation": "push",
+        "list": "ID_buffer",
+        "messageData": "ID",
+        "tail": true
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        656,
+        80
+      ],
+      "id": "889cca33-4ee4-4071-be4a-ee66007272a4",
+      "name": "Add msg na lista"
+    },
+    {
+      "parameters": {
+        "amount": 15
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1040,
+        80
+      ],
+      "id": "da116b78-4566-4631-9d40-f4634ea576cc",
+      "name": "Wait",
+      "webhookId": "db3fd2e3-9e29-4481-a481-fda5d7b7d4bf"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "conversas",
+        "key": "id(organizar dados2)_buffer",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        80
+      ],
+      "id": "c6f0e318-9070-432b-adcd-e1c418460499",
+      "name": "pegando msg da lista - BUffer 2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "48ffd6f9-8350-4141-8f35-3558da995ad8",
+              "leftValue": "conversas buffer 2 (adicionar dot notations last())",
+              "rightValue": "conversas buffer 1 (adicionar dot notation last())",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1440,
+        80
+      ],
+      "id": "28aece3b-66d4-4c52-8bec-6d178dc77715",
+      "name": "buffer1 é igual a buffer2?"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "conversas",
+        "key": "id_buffer",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        864,
+        80
+      ],
+      "id": "fdcb2258-9412-4dfa-8d15-288581dbe02c",
+      "name": "pegando msg na lista - buffer 1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1552,
+        336
+      ],
+      "id": "0037faf7-408b-48af-9334-87e96aadd8d5",
+      "name": "finaliza o processo"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "key": "organizar dados 2"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        -32
+      ],
+      "id": "13e379ca-bf0a-4690-b5a0-337865dc0167",
+      "name": "Redis"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8c62047c-633e-4ed7-8056-5e16f05f4483",
+              "name": "conversas ",
+              "value": "conversas (deletar lista).join(`\\n`)",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1888,
+        -32
+      ],
+      "id": "f4424d9e-6376-449b-ae69-1c90c29c869d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "content": "processo para receber mais de uma mensagem de uma vez\n",
+        "height": 576,
+        "width": 1376
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        640,
+        -80
+      ],
+      "typeVersion": 1,
+      "id": "045456a7-945c-4937-babb-f6f87a1c634d",
+      "name": "Sticky Note"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "organizar dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "organizar dados": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "encerrar processo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Organizar dados 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Organizar dados 2": {
+      "main": [
+        [
+          {
+            "node": "Add msg na lista",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contexto": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "aqui fica o Evolution API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add msg na lista": {
+      "main": [
+        [
+          {
+            "node": "pegando msg na lista - buffer 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "pegando msg da lista - BUffer 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pegando msg da lista - BUffer 2": {
+      "main": [
+        [
+          {
+            "node": "buffer1 é igual a buffer2?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "buffer1 é igual a buffer2?": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "finaliza o processo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pegando msg na lista - buffer 1": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "372c84c6-3f8d-45f3-887c-bcbfade91ae9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6688d685cd2bbfa1005196a1070de0381c121c66f23063898f49121a5f791def"
+  },
+  "id": "Ye39aVXEGsNIb9hM",
+  "tags": []
+}
